@@ -113,3 +113,62 @@
   .models-tabs__label { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .models-tabs__label:last-child { border-bottom: 0; }
 }
+
+/* === Models tabs (scoped) === */
+.models-tabs {
+  margin-top: .5rem;
+}
+
+.models-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+}
+
+.models-tabs__list [role="tab"] {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  color: #cfeaff;
+  font-weight: 800;
+  border-radius: 6px;
+  padding: .4rem .75rem;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.models-tabs__list [role="tab"][aria-selected="true"] {
+  background: rgba(51,195,255,.12);
+  border-color: rgba(51,195,255,.35);
+  color: #ffffff;
+}
+.models-tabs__list [role="tab"]:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.2);
+  color: #ffffff;
+}
+
+.models-tabs__panel {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px;
+  padding: 1rem;
+  background: rgba(255,255,255,.02);
+}
+
+/* Tighten tables inside panels */
+.models-tabs__panel table {
+  font-size: .95rem;
+}
+.models-tabs__panel table td, 
+.models-tabs__panel table th {
+  padding: .35rem .5rem;
+}
+
+/* Mobile stack */
+@media (max-width: 720px) {
+  .models-tabs__list { gap: .4rem; }
+  .models-tabs__list [role="tab"] { padding: .35rem .6rem; }
+}
+
