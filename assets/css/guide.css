@@ -26,3 +26,66 @@
   transform: translateY(4px) scale(0.98);
   box-shadow: inset 0 3px 10px rgba(0, 230, 230, 0.45);
 }
+
+
+/* === EZ-Flash Guide: right-side sticky ToC ===
+   Scope to pages that have `classes: guide` (set in _config.yml defaults)
+------------------------------------------------- */
+
+/* If MM renders a right sidebar container, keep it sticky */
+.guide .sidebar__right {
+  position: sticky;
+  top: 6rem;                          /* below the header */
+  max-height: calc(100vh - 7rem);
+  overflow: auto;
+}
+
+/* If the ToC appears inline at top of content, move it to a right rail */
+.guide .page__content {
+  display: grid;
+  grid-template-columns: 1fr 300px;   /* content | toc */
+  grid-column-gap: 2rem;
+}
+
+/* Put the ToC in the right column, make it sticky */
+.guide .page__content nav.toc {
+  grid-column: 2;
+  align-self: start;
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 7rem);
+  overflow: auto;
+  margin: 0;                          /* remove extra top gap */
+}
+
+/* Keep everything else in the left column */
+.guide .page__content > *:not(nav.toc) {
+  grid-column: 1;
+}
+
+/* Optional: slight width tweak for ToC items */
+.guide .toc {
+  max-width: 300px;
+}
+
+/* Prev/Next button glow to match your theme */
+.page__meta.btn-group .btn.btn--primary {
+  border-radius: 9999px;
+  box-shadow: 0 0 12px rgba(0, 200, 255, .35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.page__meta.btn-group .btn.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(0, 200, 255, .55);
+}
+
+/* Responsive: stack on narrow screens */
+@media (max-width: 1100px) {
+  .guide .page__content { display: block; }
+  .guide .page__content nav.toc,
+  .guide .sidebar__right {
+    position: static;
+    max-height: none;
+    margin-bottom: 1.25rem;
+  }
+}
