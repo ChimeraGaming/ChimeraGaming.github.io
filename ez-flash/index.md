@@ -1,13 +1,15 @@
 ---
 title: EZ-Flash Guide
 layout: single
-permalink: /ez-flash/
 toc: true
 toc_sticky: true
-classes: wide
+classes: guide
+author_profile: false
 sidebar:
   nav: ezflash
+permalink: /ez-flash/
 ---
+
 
 # EZ-Flash Guide (This is currently in Testing and information will be lacking - refer to actual guide in meantime)
 
