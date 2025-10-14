@@ -7,3 +7,25 @@ main:
     url: /projects/
   - title: "About"
     url: /about/
+
+ezflash:
+  - title: Getting Started
+    url: /ez-flash/getting-started/
+  - title: Firmware
+    url: /ez-flash/firmware/
+  - title: Models
+    children:
+      - title: Omega DE
+        url: /ez-flash/models/omega-de/
+      - title: Omega
+        url: /ez-flash/models/omega/
+      - title: Junior
+        url: /ez-flash/models/junior/
+  - title: Saves & Cheats
+    url: /ez-flash/saves-cheats/
+  - title: Tutorials
+    url: /ez-flash/tutorials/
+  - title: Troubleshooting
+    url: /ez-flash/troubleshooting/
+  - title: FAQ
+    url: /ez-flash/faq/
