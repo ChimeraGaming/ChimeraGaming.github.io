@@ -172,3 +172,19 @@
   .models-tabs__list [role="tab"] { padding: .35rem .6rem; }
 }
 
+/* Make any .btn inside guide pages look like a plain link */
+.guide a.btn,
+.guide a.btn:hover,
+.guide a.btn:active,
+.guide a.btn.btn--primary {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--mm-text-link-color, #8bd3ff) !important;
+  text-shadow: none !important;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
