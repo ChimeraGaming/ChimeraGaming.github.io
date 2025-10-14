@@ -1,7 +1,7 @@
 title: ChimeraGaming
 description: Retro modding, guides, and tools — EZ-Flash, Vita, 3DS, and more.
 url: https://chimeragaming.github.io
-baseurl: ""                     # ➕ important for user sites (leave empty)
+baseurl: ""                     # keep empty for user/organization sites
 
 remote_theme: "mmistakes/minimal-mistakes@4.24.0"
 
@@ -9,6 +9,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-include-cache
+  - jekyll-remote-theme        # <-- REQUIRED when using remote_theme
 
 minimal_mistakes_skin: "dark"
 
@@ -16,9 +17,10 @@ custom_css:
   - /assets/css/guide.css
   - /assets/css/projects.css
 
+# Search (Lunr)
 search: true
-search_full_content: true       # ➕ index full page content
-search_provider: lunr           # ➕ explicit (default, but good to set)
+search_full_content: true
+search_provider: lunr
 
 author:
   name: ChimeraGaming
