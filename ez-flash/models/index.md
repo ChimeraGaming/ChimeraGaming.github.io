@@ -6,10 +6,10 @@ toc: false
 permalink: /ez-flash/models/
 ---
 
-<!-- Pure-CSS tabs using radio inputs + labels -->
+<!-- Pure-CSS tabs. markdown="1" makes Markdown render inside each panel. -->
 <div class="tabbar tabbar--css">
 
-  <!-- Radio controls (hidden) -->
+  <!-- Radios (hidden via CSS) -->
   <input type="radio" name="modeltab" id="tab-omega-de" checked>
   <input type="radio" name="modeltab" id="tab-omega">
   <input type="radio" name="modeltab" id="tab-junior">
@@ -28,7 +28,7 @@ permalink: /ez-flash/models/
   </div>
 
   <!-- Panels -->
-  <section id="panel-omega-de" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega-de">
+  <section id="panel-omega-de" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega-de" markdown="1">
   ## EZ-Flash Omega Definitive Edition
 
   Premium GBA cart with **FRAM** saves (no save-battery risk), **RTC**, and fast menu.
@@ -43,7 +43,7 @@ permalink: /ez-flash/models/
   **Start here:** [Getting Started](/ez-flash/getting-started/) → [Firmware](/ez-flash/firmware/)
   </section>
 
-  <section id="panel-omega" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega">
+  <section id="panel-omega" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega" markdown="1">
   ## EZ-Flash Omega
 
   Solid GBA cart using **SRAM + battery** for saves.
@@ -58,7 +58,7 @@ permalink: /ez-flash/models/
   **See:** [Firmware](/ez-flash/firmware/) · [Troubleshooting](/ez-flash/troubleshooting/)
   </section>
 
-  <section id="panel-junior" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-junior">
+  <section id="panel-junior" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-junior" markdown="1">
   ## EZ-Flash Junior (GB/GBC)
 
   Dedicated **GB/GBC** flashcart.
@@ -71,7 +71,7 @@ permalink: /ez-flash/models/
   | Tip | Keep folder depth short |
   </section>
 
-  <section id="panel-air" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-air">
+  <section id="panel-air" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-air" markdown="1">
   ## EZ-Flash Air (DS/DSL)
 
   Wi-Fi enabled Slot-1 cart for **DS/DS Lite**.
@@ -84,7 +84,7 @@ permalink: /ez-flash/models/
   | Note | Different ecosystem than GBA carts |
   </section>
 
-  <section id="panel-iv" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-iv">
+  <section id="panel-iv" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-iv" markdown="1">
   ## EZ-Flash IV (legacy)
 
   Classic predecessor to Omega.
@@ -96,7 +96,7 @@ permalink: /ez-flash/models/
   | SD | ≤ 2 GB SD (non-HC) typical |
   </section>
 
-  <section id="panel-parallel" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-parallel">
+  <section id="panel-parallel" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-parallel" markdown="1">
   ## EZ-Flash Parallel (DS)
 
   Slot-1 DS flashcart (not for GBA).
