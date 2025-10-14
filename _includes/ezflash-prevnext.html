@@ -1,0 +1,35 @@
+{%- assign nav = site.data.navigation.ezflash -%}
+
+{%- comment -%}
+Flatten the ezflash nav (top-level items + their children) into "flat" list
+{%- endcomment -%}
+{%- assign flat = "" | split: "" -%}
+{%- for item in nav -%}
+  {%- assign flat = flat | push: item -%}
+  {%- if item.children -%}
+    {%- for child in item.children -%}
+      {%- assign flat = flat | push: child -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%}
+Find current index by matching page.url (both should already be pretty URLs)
+{%- endcomment -%}
+{%- assign idx = nil -%}
+{%- for f in flat -%}
+  {%- if f.url == page.url -%}
+    {%- assign idx = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="page__meta btn-group" style="margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap;">
+  {%- if idx and idx > 0 -%}
+    {%- assign prev = flat[idx | minus: 1] -%}
+    <a class="btn btn--primary" rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>
+  {%- endif -%}
+  {%- if idx and idx < flat.size | minus: 1 -%}
+    {%- assign next = flat[idx | plus: 1] -%}
+    <a class="btn btn--primary" rel="next" href="{{ next.url | relative_url }}">{{ next.title }} →</a>
+  {%- endif -%}
+</div>
