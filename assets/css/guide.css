@@ -28,64 +28,52 @@
 }
 
 
-/* === EZ-Flash Guide: right-side sticky ToC ===
-   Scope to pages that have `classes: guide` (set in _config.yml defaults)
-------------------------------------------------- */
+/* === Right-side sticky ToC (EZ-Flash pages only) === */
 
-/* If MM renders a right sidebar container, keep it sticky */
-.guide .sidebar__right {
-  position: sticky;
-  top: 6rem;                          /* below the header */
-  max-height: calc(100vh - 7rem);
-  overflow: auto;
-}
-
-/* If the ToC appears inline at top of content, move it to a right rail */
 .guide .page__content {
   display: grid;
-  grid-template-columns: 1fr 300px;   /* content | toc */
-  grid-column-gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) 270px; /* content | toc */
+  grid-column-gap: 1.5rem;                     /* tighter spacing */
 }
 
-/* Put the ToC in the right column, make it sticky */
 .guide .page__content nav.toc {
   grid-column: 2;
   align-self: start;
   position: sticky;
-  top: 6rem;
+  top: 6rem;                                   /* stays below the header */
   max-height: calc(100vh - 7rem);
-  overflow: auto;
-  margin: 0;                          /* remove extra top gap */
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.5rem 0 0 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Keep everything else in the left column */
 .guide .page__content > *:not(nav.toc) {
   grid-column: 1;
 }
 
-/* Optional: slight width tweak for ToC items */
+/* Adjust width for right ToC container */
 .guide .toc {
-  max-width: 300px;
+  max-width: 270px;
 }
 
-/* Prev/Next button glow to match your theme */
-.page__meta.btn-group .btn.btn--primary {
-  border-radius: 9999px;
-  box-shadow: 0 0 12px rgba(0, 200, 255, .35);
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-.page__meta.btn-group .btn.btn--primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 18px rgba(0, 200, 255, .55);
+/* Keep sticky behavior even if theme moves ToC into sidebar__right */
+.guide .sidebar__right {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
 }
 
-/* Responsive: stack on narrow screens */
+/* Responsive — fall back to top for mobile */
 @media (max-width: 1100px) {
   .guide .page__content { display: block; }
   .guide .page__content nav.toc,
   .guide .sidebar__right {
     position: static;
     max-height: none;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    border-left: none;
+    padding-left: 0;
   }
 }
