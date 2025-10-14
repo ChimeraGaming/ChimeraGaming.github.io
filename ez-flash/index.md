@@ -26,3 +26,4 @@ Welcome to the **Chimera EZ-Flash Guide** — a clean, uniform reference for set
 - **Model-specific notes** and **Tutorials**
 
 > Full repository: <a href="https://github.com/ChimeraGaming/EZ-Flash_Guide" target="_blank">ChimeraGaming/EZ-Flash_Guide</a>
+
