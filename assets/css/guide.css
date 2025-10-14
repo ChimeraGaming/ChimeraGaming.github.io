@@ -77,3 +77,9 @@
     padding-left: 0;
   }
 }
+
+/* Disable glow buttons on EZ-Flash guide pages */
+.guide .glow-button {
+  display: none !important;
+}
+
