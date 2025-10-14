@@ -6,19 +6,29 @@ toc: false
 permalink: /ez-flash/models/
 ---
 
-<div class="tabbar" data-mm-theme="dark">
-  <!-- Tab bar -->
+<!-- Pure-CSS tabs using radio inputs + labels -->
+<div class="tabbar tabbar--css">
+
+  <!-- Radio controls (hidden) -->
+  <input type="radio" name="modeltab" id="tab-omega-de" checked>
+  <input type="radio" name="modeltab" id="tab-omega">
+  <input type="radio" name="modeltab" id="tab-junior">
+  <input type="radio" name="modeltab" id="tab-air">
+  <input type="radio" name="modeltab" id="tab-iv">
+  <input type="radio" name="modeltab" id="tab-parallel">
+
+  <!-- Tab labels -->
   <div class="tabbar__list" role="tablist" aria-label="EZ-Flash Models">
-    <button role="tab" aria-selected="true"  aria-controls="panel-omega-de" id="tab-omega-de">Omega DE</button>
-    <button role="tab" aria-selected="false" aria-controls="panel-omega"    id="tab-omega">Omega</button>
-    <button role="tab" aria-selected="false" aria-controls="panel-junior"   id="tab-junior">Junior (GBC)</button>
-    <button role="tab" aria-selected="false" aria-controls="panel-air"      id="tab-air">EZ-Flash Air</button>
-    <button role="tab" aria-selected="false" aria-controls="panel-iv"       id="tab-iv">EZ-Flash IV</button>
-    <button role="tab" aria-selected="false" aria-controls="panel-parallel" id="tab-parallel">Parallel (DS)</button>
+    <label for="tab-omega-de" role="tab" aria-controls="panel-omega-de" aria-selected="true">Omega DE</label>
+    <label for="tab-omega"    role="tab" aria-controls="panel-omega">Omega</label>
+    <label for="tab-junior"   role="tab" aria-controls="panel-junior">Junior (GBC)</label>
+    <label for="tab-air"      role="tab" aria-controls="panel-air">EZ-Flash Air</label>
+    <label for="tab-iv"       role="tab" aria-controls="panel-iv">EZ-Flash IV</label>
+    <label for="tab-parallel" role="tab" aria-controls="panel-parallel">Parallel (DS)</label>
   </div>
 
   <!-- Panels -->
-  <section id="panel-omega-de" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-omega-de">
+  <section id="panel-omega-de" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega-de">
   ## EZ-Flash Omega Definitive Edition
 
   Premium GBA cart with **FRAM** saves (no save-battery risk), **RTC**, and fast menu.
@@ -33,7 +43,7 @@ permalink: /ez-flash/models/
   **Start here:** [Getting Started](/ez-flash/getting-started/) → [Firmware](/ez-flash/firmware/)
   </section>
 
-  <section id="panel-omega" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-omega" hidden>
+  <section id="panel-omega" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-omega">
   ## EZ-Flash Omega
 
   Solid GBA cart using **SRAM + battery** for saves.
@@ -48,7 +58,7 @@ permalink: /ez-flash/models/
   **See:** [Firmware](/ez-flash/firmware/) · [Troubleshooting](/ez-flash/troubleshooting/)
   </section>
 
-  <section id="panel-junior" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-junior" hidden>
+  <section id="panel-junior" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-junior">
   ## EZ-Flash Junior (GB/GBC)
 
   Dedicated **GB/GBC** flashcart.
@@ -59,10 +69,9 @@ permalink: /ez-flash/models/
   | Save | Battery-backed |
   | RTC | No |
   | Tip | Keep folder depth short |
-
   </section>
 
-  <section id="panel-air" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-air" hidden>
+  <section id="panel-air" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-air">
   ## EZ-Flash Air (DS/DSL)
 
   Wi-Fi enabled Slot-1 cart for **DS/DS Lite**.
@@ -75,7 +84,7 @@ permalink: /ez-flash/models/
   | Note | Different ecosystem than GBA carts |
   </section>
 
-  <section id="panel-iv" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-iv" hidden>
+  <section id="panel-iv" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-iv">
   ## EZ-Flash IV (legacy)
 
   Classic predecessor to Omega.
@@ -87,7 +96,7 @@ permalink: /ez-flash/models/
   | SD | ≤ 2 GB SD (non-HC) typical |
   </section>
 
-  <section id="panel-parallel" class="tabbar__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-parallel" hidden>
+  <section id="panel-parallel" class="tabbar__panel" role="tabpanel" aria-labelledby="tab-parallel">
   ## EZ-Flash Parallel (DS)
 
   Slot-1 DS flashcart (not for GBA).
@@ -98,45 +107,5 @@ permalink: /ez-flash/models/
   | Save | N/A |
   | Tip | If you meant GBA, see **Omega / Omega DE** tabs. |
   </section>
+
 </div>
-
-<script>
-(function(){
-  const root = document.querySelector('.tabbar');
-  if (!root) return;
-
-  const tabs   = Array.from(root.querySelectorAll('[role="tab"]'));
-  const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
-
-  function activate(id, updateHash=true){
-    tabs.forEach(t=>{
-      const on = (t.id === 'tab-' + id);
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(p=>{
-      const show = (p.id === 'panel-' + id);
-      p.hidden = !show;
-    });
-    if (updateHash) history.replaceState(null,'','#'+id);
-  }
-
-  // Clicks
-  tabs.forEach(t=>{
-    t.addEventListener('click', ()=> activate(t.id.replace('tab-','')));
-    t.addEventListener('keydown', e=>{
-      const i = tabs.indexOf(document.activeElement);
-      if (i < 0) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); tabs[(i+1)%tabs.length].focus(); }
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); tabs[(i-1+tabs.length)%tabs.length].focus(); }
-      if (e.key === 'Home')       { e.preventDefault(); tabs[0].focus(); }
-      if (e.key === 'End')        { e.preventDefault(); tabs[tabs.length-1].focus(); }
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tabs[i].click(); }
-    });
-  });
-
-  // Deep-link (#omega-de etc.)
-  const hash = (location.hash||'').replace('#','');
-  if (hash && root.querySelector('#panel-'+hash)) activate(hash,false);
-})();
-</script>
