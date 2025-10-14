@@ -1,95 +1,90 @@
-/* ===== Projects page — clean, flat style (no bubble buttons) ===== */
+/* ===== Projects — File Explorer layout =====
+   Works with markup:
+   <div class="project-buttons">
+     <a class="btn" href="...">Title</a>
+     <p>Short description…</p>
+     <a class="btn" href="...">Title 2</a>
+     <p>Short description…</p>
+     ...
+   </div>
+*/
 
-/* Grid layout for project items (works whether you use cards or simple rows) */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
-  align-items: stretch;
-}
-
-/* Optional card wrapper if you use it in your markup */
-.project-card {
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
-}
-.project-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0,0,0,0.28);
-  border-color: rgba(255,255,255,0.12);
-}
-
-/* Title link inside a card or section */
-.project-title,
-.project-card h3 a {
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-decoration: none;
-  color: var(--mm-text-link-color, #8bd3ff);
-}
-.project-title:hover,
-.project-card h3 a:hover {
-  text-decoration: underline;
-}
-
-/* Description text */
-.project-desc {
-  margin-top: .35rem;
-  color: rgba(255,255,255,0.86);
-  line-height: 1.5;
-}
-
-/* ---- Back-compat for your existing layout that used .project-buttons + .btn ---- */
-/* Make those links look like simple, tidy links — no pills, no glow */
+/* Grid: two columns (link | description), one row per pair */
 .project-buttons {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
-  justify-items: start;
+  grid-template-columns: 260px 1fr;   /* left = "file name", right = details */
+  column-gap: 16px;
+  row-gap: 12px;
+  align-items: start;
+  margin-top: 6px;
 }
 
-/* Flatten the old ".btn" to a clean link */
+/* Flatten any old .btn visuals */
 .project-buttons .btn {
-  display: inline-block;
-  padding: 0;                 /* remove pill padding */
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: .35rem .5rem;
   min-width: 0;
-  background: transparent;    /* no background */
-  border: none;               /* no border */
-  box-shadow: none;           /* no shadow */
-  text-shadow: none;          /* no glow */
-  border-radius: 0;           /* no rounded pill */
-  color: var(--mm-text-link-color, #8bd3ff);
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+  box-shadow: none;
+  text-shadow: none;
+  color: #cfeaff;                    /* subtle cyan link tone */
   font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: .01em;
   text-decoration: none;
-  transition: color .12s ease, opacity .12s ease;
+  letter-spacing: .01em;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
 }
 
+/* Folder icon before each link (Font Awesome is already loaded by MM) */
+.project-buttons .btn::before {
+  content: "\f07b";                   /* fa-folder */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  opacity: .85;
+}
+
+/* Hover state: simple highlight */
 .project-buttons .btn:hover {
-  text-decoration: underline;
-  opacity: .95;
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.18);
+  color: #ffffff;
 }
 
-.project-buttons .btn:active {
-  transform: none;
+/* Description sits to the right of the link */
+.project-buttons .btn + p {
+  grid-column: 2;
+  margin: 0;
+  color: rgba(255,255,255,.86);
+  line-height: 1.45;
 }
 
-/* Space for the blurb under each link if present */
-.project-buttons p,
-.project-buttons .project-desc {
-  margin: .5rem 0 0 0;
-  color: rgba(255,255,255,0.86);
+/* Row separators: apply to the description so it spans the row’s bottom */
+.project-buttons .btn + p {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-/* Keep things readable on narrow screens */
-@media (max-width: 600px) {
-  .project-buttons,
-  .project-grid {
-    gap: 18px;
+/* Remove separator on the last row (when there’s no following link) */
+.project-buttons .btn + p:last-child {
+  border-bottom: none;
+}
+
+/* Mobile: stack link above description */
+@media (max-width: 720px) {
+  .project-buttons {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+  .project-buttons .btn { grid-column: 1; }
+  .project-buttons .btn + p {
+    grid-column: 1;
+    padding-bottom: 14px;
   }
 }
+
+/* Optional: if you have any older card classes lying around, keep them neutral */
+.project-card { all: unset; }
