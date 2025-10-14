@@ -1,13 +1,95 @@
-.project-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
+/* ===== Projects page — clean, flat style (no bubble buttons) ===== */
+
+/* Grid layout for project items (works whether you use cards or simple rows) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  align-items: stretch;
 }
 
+/* Optional card wrapper if you use it in your markup */
+.project-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* Title link inside a card or section */
+.project-title,
+.project-card h3 a {
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--mm-text-link-color, #8bd3ff);
+}
+.project-title:hover,
+.project-card h3 a:hover {
+  text-decoration: underline;
+}
+
+/* Description text */
+.project-desc {
+  margin-top: .35rem;
+  color: rgba(255,255,255,0.86);
+  line-height: 1.5;
+}
+
+/* ---- Back-compat for your existing layout that used .project-buttons + .btn ---- */
+/* Make those links look like simple, tidy links — no pills, no glow */
+.project-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  justify-items: start;
+}
+
+/* Flatten the old ".btn" to a clean link */
 .project-buttons .btn {
-  flex: 1 1 200px;  /* all buttons grow/shrink evenly */
-  max-width: 220px; /* prevents huge stretching */
-  min-width: 180px;
-  text-align: center;
+  display: inline-block;
+  padding: 0;                 /* remove pill padding */
+  min-width: 0;
+  background: transparent;    /* no background */
+  border: none;               /* no border */
+  box-shadow: none;           /* no shadow */
+  text-shadow: none;          /* no glow */
+  border-radius: 0;           /* no rounded pill */
+  color: var(--mm-text-link-color, #8bd3ff);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: color .12s ease, opacity .12s ease;
+}
+
+.project-buttons .btn:hover {
+  text-decoration: underline;
+  opacity: .95;
+}
+
+.project-buttons .btn:active {
+  transform: none;
+}
+
+/* Space for the blurb under each link if present */
+.project-buttons p,
+.project-buttons .project-desc {
+  margin: .5rem 0 0 0;
+  color: rgba(255,255,255,0.86);
+}
+
+/* Keep things readable on narrow screens */
+@media (max-width: 600px) {
+  .project-buttons,
+  .project-grid {
+    gap: 18px;
+  }
 }
