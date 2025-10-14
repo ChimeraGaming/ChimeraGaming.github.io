@@ -13,12 +13,6 @@ sidebar:
 
 Welcome to the **Chimera EZ-Flash Guide** — a clean, uniform reference for setup, firmware, saves/cheats, and troubleshooting across EZ-Flash models.
 
-<p style="text-align:center; margin:.75rem 0 1.5rem;">
-  <a class="btn" href="/ez-flash/getting-started/">Getting Started</a>
-  <a class="btn" href="/ez-flash/firmware/">Firmware</a>
-  <a class="btn" href="/ez-flash/troubleshooting/">Troubleshooting</a>
-</p>
-
 ## Supported Models
 - EZ-Flash **Omega DE**
 - EZ-Flash **Omega**
