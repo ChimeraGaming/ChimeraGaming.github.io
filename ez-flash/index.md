@@ -11,7 +11,7 @@ permalink: /ez-flash/
 ---
 
 
-# EZ-Flash Guide (This is currently in Testing and information will be lacking - refer to actual guide in meantime)
+# (This is currently in Testing and information will be lacking - refer to actual guide in meantime)
 
 Welcome to the **Chimera EZ-Flash Guide** — a clean, uniform reference for setup, firmware, saves/cheats, and troubleshooting across EZ-Flash models.
 
