@@ -20,3 +20,7 @@ Keep Pages set to GitHub Actions. Push to main, start the workflow manually, or 
 Edit projects.json to configure the exclusion list, titles, descriptions, Material icon names, paths, screenshot IDs and Markdown content. Use apps/, extensions/ or guides/ as path prefixes. Public, non-fork projects without overrides appear in Projects under Other. Hidden and archived projects are omitted from listings, detail pages, search and updates. Profile totals cover the full public account. The contribution calendar represents account activity. About and guide Markdown live under docs. Local guide notes remain in progress. Keep backups of your saves and verify instructions against the exact cartridge model before changing firmware or formatting storage.
 
 Run python -m mkdocs build --strict to validate changes. Never upload the generated site directory as source.
+
+## v2.0 language and logo update
+
+Home and About share the same language breakdown from the scheduled sync. Smali starts hidden on each page. The header fits the original transparent chimera.png into the existing space. The previous head.svg is unused and may be removed.

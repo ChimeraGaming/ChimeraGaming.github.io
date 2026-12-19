@@ -1,6 +1,6 @@
 (() => {
   const el = id => document.getElementById(id);
-  if (el('activity')) window.chimeraGithubData = fetch('/assets/data/github.json')
+  if (el('language-stats')) window.chimeraGithubData = fetch('/assets/data/github.json')
     .then(r => r.json()).catch(() => ({}));
   const side = el('context'), host = side.parentElement;
   const mobile = matchMedia('(max-width: 59.984375em)');

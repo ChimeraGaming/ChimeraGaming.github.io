@@ -30,7 +30,7 @@ theme:
     text: Roboto
     code: Roboto Mono
   custom_dir: overrides
-  logo: assets/images/head.svg
+  logo: assets/images/chimera.png
 plugins:
 - search
 markdown_extensions:

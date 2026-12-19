@@ -34,7 +34,11 @@ In 2020 I got back into coding in a big way. I brushed up on HTML, learned CSS a
 
 ## Languages and Technologies
 
-I've worked with HTML, CSS, JavaScript, Java, Python, Kotlin, Swift, Lua and PowerShell. The project usually decides what I learn next.
+The project usually decides what I learn next. Here's how the code in my listed GitHub projects breaks down by language.
+
+<label><input id="smali" type="checkbox"/> Show Smali</label>
+
+<div aria-live="polite" id="language-stats">Loading languages…</div>
 
 ## Education
 
