@@ -1,4 +1,7 @@
-# (This is currently in Testing and information will be lacking - refer to actual guide in meantime)
+# EZ-Flash Guide
+
+!!! note "Work in progress"
+    Some sections are still being written. Refer to the [original EZ-Flash Guide](https://github.com/ChimeraGaming/EZ-Flash_Guide) in the meantime.
 
 Welcome to the **Chimera EZ-Flash Guide** - a clean, uniform reference for setup, firmware, saves/cheats, and troubleshooting across EZ-Flash models.
 

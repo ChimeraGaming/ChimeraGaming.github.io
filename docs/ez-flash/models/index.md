@@ -13,7 +13,7 @@
     | microSD | FAT32, 32K–64K clusters |
     | Known quirks | Very large folders slow the menu |
 
-    **Start here:** [Getting Started](/ez-flash/getting-started/)  >  [Firmware](/ez-flash/firmware/)
+    **Start here:** [Getting Started](../getting-started/index.md)  >  [Firmware](../firmware/index.md)
 
 === "Omega"
 
@@ -28,7 +28,7 @@
     | microSD | FAT32 (avoid exFAT) |
     | Known quirks | Weak battery  >  lost saves |
 
-    **See:** [Firmware](/ez-flash/firmware/) · [Troubleshooting](/ez-flash/troubleshooting/)
+    **See:** [Firmware](../firmware/index.md) · [Troubleshooting](../troubleshooting/index.md)
 
 === "Junior (GBC)"
 

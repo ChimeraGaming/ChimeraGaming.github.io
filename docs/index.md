@@ -1,16 +1,30 @@
-# ChimeraGaming
+# Welcome to ChimeraGaming
 
-Just making things that I want to make.
+<div class="home-intro" markdown>
 
-<div class="stats"><a href="https://github.com/ChimeraGaming?tab=repositories"><strong id="stars">N/A</strong> Stars</a><a href="https://github.com/ChimeraGaming?tab=repositories"><strong id="repos">22</strong> Repositories</a><a href="https://github.com/ChimeraGaming?tab=followers"><strong id="followers">N/A</strong> Followers</a></div>
+![ChimeraGaming mascot](assets/images/chimera.png){ .home-mascot }
+
+I make tools, guides and gaming projects for the things I enjoy using.
+
+Here you can find my flashcart guides, Android apps, browser extensions and scripts. Browse the sections below to get started, or visit [my GitHub profile](https://github.com/ChimeraGaming) for source code and updates.
+
+Want to suggest something or report an issue? Open an issue in the project's repository.
+
+</div>
+
+<div class="stats" aria-label="GitHub profile statistics">
+  <a href="https://github.com/ChimeraGaming?tab=repositories" title="Total stars across public repositories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg><strong id="stars">…</strong> Stars</a>
+  <a href="https://github.com/ChimeraGaming?tab=repositories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 12h13M8 4v12m9 4v2l-2-1-2 1v-2"/></svg><strong id="repos">…</strong> Repositories</a>
+  <a href="https://github.com/ChimeraGaming?tab=followers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M17 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5v2"/></svg><strong id="followers">…</strong> Followers</a>
+</div>
 
 ## Browse
 
-- [Guides/Docs](guides/index.md)
-- [Apps/Tools](apps/index.md)
-- [Extensions/Scripts](extensions/index.md)
+- [Guides/Docs](guides/index.md) - flashcart guides and firmware changelogs
+- [Apps/Tools](apps/index.md) - Android apps, maps and other utilities
+- [Extensions/Scripts](extensions/index.md) - browser extensions and Lua scripts
 
-## Featured projects
+## Featured Projects
 
 <input id="query" type="search" placeholder="Find a project" aria-label="Find a project">
 
@@ -27,12 +41,12 @@ Just making things that I want to make.
 
 [All projects](projects/index.md)
 
-## Development activity
+## Development Activity
 
-<div id="activity">Contribution data will appear when the GitHub data workflow runs.</div>
+<div id="activity">Loading contribution history…</div>
 
 ## Languages
 
 <label><input id="smali" type="checkbox"/> Show Smali</label>
 
-<div aria-live="polite" id="languages">Language data will appear after synchronization.</div>
+<div aria-live="polite" id="language-stats">Loading languages…</div>
