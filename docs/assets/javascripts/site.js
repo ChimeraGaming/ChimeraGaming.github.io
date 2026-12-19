@@ -1,97 +1,50 @@
 (() => {
-  const list = document.querySelector('#project-list');
-  const query = document.querySelector('#query');
-  const rows = list ? [...list.querySelectorAll('.project[data-name]')] : [];
-  const root = new URL('/', location.href);
-  let ranked = false;
-
+  const el = id => document.getElementById(id);
+  if (el('activity')) window.chimeraGithubData = fetch('/assets/data/github.json')
+    .then(r => r.json()).catch(() => ({}));
+  const side = el('context'), host = side.parentElement;
+  const mobile = matchMedia('(max-width: 59.984375em)');
+  const target = el('mobile-featured') || el('mobile-context');
+  function position() {
+    if (!target) return;
+    if (!mobile.matches) {host.append(side); target.replaceChildren(); return;}
+    if (!side.children.length) return;
+    if (el('category') || el('mobile-featured')) target.append(side);
+    else {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Page navigation';
+      details.append(summary, side);
+      target.replaceChildren(details);
+    }
+  }
+  position();
+  mobile.addEventListener('change',position);
+  document.querySelectorAll('.shots img').forEach(img=>{
+    const hide = () => img.parentElement.hidden = true;
+    img.addEventListener('error',hide);
+    if(img.complete && !img.naturalWidth) hide();
+  });
+  const list = el('project-list');
+  if (!list) return;
+  const rows = [...list.children];
   function filter() {
-    const term = (query?.value || '').trim().toLowerCase();
-    let visible = 0;
+    const terms = el('query').value.toLowerCase().trim().split(/\s+/);
+    const category = el('category')?.value, order = el('sort')?.value;
+    let n = 0;
+    rows.sort((a,b) => {
+      const x = a.dataset, y = b.dataset;
+      return (order === 'updated' ? y.updated.localeCompare(x.updated) :
+        order === 'name' ? 0 : Number(y.stars)-Number(x.stars)) || x.name.localeCompare(y.name);
+    });
     for (const row of rows) {
-      const match = row.dataset.archived !== 'true' &&
-        (row.textContent.toLowerCase().includes(term) || row.dataset.name.toLowerCase().includes(term));
-      row.hidden = !match || (!term && ranked && list.dataset.featured === 'true' && visible >= 6);
-      if (match) visible++;
+      const text = (row.textContent+' '+row.dataset.key).toLowerCase();
+      row.hidden = (category && row.dataset.category !== category) || !terms.every(t=>text.includes(t));
+      if (!row.hidden) n++;
+      list.append(row);
     }
-    if (list) {
-      const status = document.getElementById('project-status');
-      if (status) status.textContent = visible === 0 ? 'No matching projects.' : '';
-    }
+    el('result').textContent = n ? n + (n===1 ? ' project' : ' projects') : 'No matching projects.';
   }
-  if (list) {
-    const status = document.createElement('p');
-    status.id = 'project-status';
-    status.setAttribute('role', 'status');
-    list.after(status);
-  }
-  query?.addEventListener('input', filter);
-
-  function stats(values) {
-    for (const id of ['stars', 'repos', 'followers']) {
-      const el = document.getElementById(id);
-      if (el && Number.isFinite(values?.[id])) el.textContent = values[id].toLocaleString();
-    }
-  }
-  function enrich(repos) {
-    if (!Array.isArray(repos) || !repos.length) return;
-    const realStars = repos.every(r => Number.isFinite(r.stargazers_count));
-    stats({ stars: realStars ? repos.reduce((n, r) => n + r.stargazers_count, 0) : null, repos: repos.length });
-    const byName = new Map(repos.map(r => [r.name, r]));
-    for (const row of rows) {
-      const repo = byName.get(row.dataset.name);
-      if (!repo) continue;
-      row.dataset.archived = String(repo.archived === true);
-      if (Number.isFinite(repo.stargazers_count)) row.dataset.stars = repo.stargazers_count;
-      const meta = row.querySelector('.meta');
-      if (meta) {
-        const license = repo.license?.spdx_id;
-        meta.textContent = [
-          license && license !== 'NOASSERTION' ? license : '',
-          Number.isFinite(repo.stargazers_count) ? '★ ' + repo.stargazers_count.toLocaleString() : ''
-        ].filter(Boolean).join(' · ');
-      }
-    }
-    if (list && realStars) {
-      rows.sort((a, b) => Number(b.dataset.stars || 0) - Number(a.dataset.stars || 0) ||
-        a.dataset.name.localeCompare(b.dataset.name));
-      rows.forEach(row => list.append(row));
-      ranked = true;
-    }
-    filter();
-  }
-  async function get(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw Error(response.status);
-    return response.json();
-  }
-  // Scheduled build data is the primary source; use the public API only as a fallback.
-  window.chimeraGithubData = get(new URL('assets/data/github.json', root)).catch(() => ({}));
-  if (!rows.length && !document.querySelector('.stats')) return;
-  (async () => {
-    const data = await window.chimeraGithubData;
-    stats(data.stats);
-    enrich(data.repos);
-    if (!Array.isArray(data.repos) || !data.repos.length) {
-      try {
-        let repos = [];
-        for (let page = 1; page <= 20; page++) {
-          const batch = await get('https://api.github.com/users/ChimeraGaming/repos?per_page=100&page=' + page);
-          repos.push(...batch);
-          if (batch.length < 100) break;
-        }
-        enrich(repos);
-      } catch {}
-    }
-    if (!Number.isFinite(data.stats?.followers) && document.getElementById('followers')) {
-      try {
-        const profile = await get('https://api.github.com/users/ChimeraGaming');
-        stats({ followers: profile.followers, repos: profile.public_repos });
-      } catch {}
-    }
-    for (const id of ['stars', 'repos', 'followers']) {
-      const el = document.getElementById(id);
-      if (el?.textContent === '…') { el.textContent = 'N/A'; el.title = 'GitHub data unavailable'; }
-    }
-  })();
+  for (const id of ['query','category','sort']) el(id)?.addEventListener('input',filter);
+  filter();
 })();

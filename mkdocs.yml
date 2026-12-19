@@ -6,11 +6,8 @@ site_description: Guides, applications, and scripts by ChimeraGaming
 theme:
   name: material
   features:
-  - navigation.tabs
   - navigation.top
-  - navigation.footer
   - content.code.copy
-  - content.tooltips
   - search.suggest
   - search.highlight
   palette:
@@ -27,10 +24,13 @@ theme:
       icon: material/weather-night
       name: Switch to dark mode
   icon:
-    logo: material/controller-classic-outline
     repo: fontawesome/brands/github
   favicon: assets/images/chimera.png
-  font: false
+  font:
+    text: Roboto
+    code: Roboto Mono
+  custom_dir: overrides
+  logo: assets/images/head.svg
 plugins:
 - search
 markdown_extensions:
@@ -41,33 +41,16 @@ markdown_extensions:
     alternate_style: true
 - attr_list
 - md_in_html
+- tables
 extra_css:
 - assets/stylesheets/extra.css
 extra_javascript:
 - assets/javascripts/site.js
 - assets/javascripts/activity.js
 - assets/javascripts/search.js
-nav:
-- Home: index.md
-- Projects: projects/index.md
-- Guides/Docs:
-  - Overview: guides/index.md
-  - EZ-Flash Guide:
-    - Overview: ez-flash/index.md
-    - Getting Started: ez-flash/getting-started/index.md
-    - Firmware: ez-flash/firmware/index.md
-    - Models:
-      - Overview: ez-flash/models/index.md
-      - Omega DE: ez-flash/models/omega-de/index.md
-      - Omega: ez-flash/models/omega/index.md
-      - Junior: ez-flash/models/junior/index.md
-    - Saves & Cheats: ez-flash/saves-cheats/index.md
-    - Tutorials: ez-flash/tutorials/index.md
-    - Troubleshooting: ez-flash/troubleshooting/index.md
-    - FAQ: ez-flash/faq/index.md
-  - AYN OTA Changelogs: guides/ayn-ota/index.md
-- Apps/Tools: apps/index.md
-- Extensions/Scripts: extensions/index.md
-- About: about/index.md
-- Search: search/index.md
 use_directory_urls: true
+hooks:
+- catalog.py
+extra:
+  generator: false
+copyright: ChimeraGaming v2.0

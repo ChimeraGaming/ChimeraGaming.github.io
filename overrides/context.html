@@ -1,0 +1,28 @@
+{% set ex=config.extra %}
+{% if page %}
+{% set route=page.url %}
+{% set group=route.split('/')[0] %}
+{% if page.is_homepage %}
+<h2>Featured Projects</h2>
+{% for x in ex.items_list[:6] %}
+<div class="feature"><a href="/{{x.path}}">{{x.title|e}}</a>
+<div>{% if x.stars is defined %}<a class="stars" href="{{x.source}}/stargazers"><span>★</span> {{x.stars}}</a>{% endif %} {{x.license or ''}}</div></div>
+{% endfor %}
+<a class="all" href="/projects/">View all projects</a>
+{% elif route=='projects/' %}
+<h2>Filter projects</h2>
+<label for="category">Category</label><select id="category"><option value="">All ({{ex.items_list|length}})</option>
+{% for key,label in ex.groups.items() %}{% set total=ex.items_list|selectattr('category','equalto',key)|list|length %}{% if total %}<option value="{{key}}">{{label}} ({{total}})</option>{% endif %}{% endfor %}</select>
+<label for="sort">Sort by</label><select id="sort"><option value="stars">Most stars</option><option value="name">Name</option><option value="updated">Recently updated</option></select>
+{% elif group=='ez-flash' and 'ez-flash/' in ex.items_list|map(attribute='path')|list %}
+<h2>EZ-Flash Guide</h2>
+{% for path,label in ex.guide_links %}<a href="/ez-flash/{{path}}">{{label}}</a>{% endfor %}
+{% elif group in ex.groups %}
+<h2>{{ex.groups[group]}}</h2>
+{% for x in ex.items_list if x.category==group %}<a href="/{{x.path}}">{{x.title|e}}</a>{% endfor %}
+{% endif %}
+{% if not page.is_homepage and page.toc and page.toc|first and (page.toc|first).children %}
+<h2>On this page</h2>
+{% for h in (page.toc|first).children %}<a href="{{h.url}}">{{h.title}}</a>{% endfor %}
+{% endif %}
+{% endif %}

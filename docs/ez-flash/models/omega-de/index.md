@@ -1,10 +1,9 @@
-# Omega DE
+# Omega Definitive Edition
 
-## Notes & Quirks
-- (Add DE-specific behavior and known issues here.)
+The 2021 Definitive Edition added FRAM save storage, rumble, RGB lighting and Nintendo DS Slot-2 features.
 
-## Recommended Settings
-- (Add guidance.)
+## Identify your revision
 
-## Fixes
-- (Add fixes / workarounds.)
+Rev A and Rev B of the original Definitive Edition use `ezkernelnew.bin`. The separate Definitive Edition B model has different firmware. Verify the model before updating.
+
+[Definitive Edition specifications and firmware](https://github.com/ChimeraGaming/EZ-Flash_Guide/blob/main/Models/GBA/2021_EZ-Flash_Omega_Definitive_Edition.md)

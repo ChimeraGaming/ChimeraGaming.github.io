@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block extrahead %}
+<meta property="og:image" content="{{config.site_url}}assets/images/chimera.png">
+<meta property="og:title" content="{{page.title|e if page else 'ChimeraGaming'}}">
+{% endblock %}
+{% block content %}
+{% set ex=config.extra %}
+{% set route=page.url %}
+{% set group=route.split('/')[0] %}
+{% set directory=route in ['projects/','guides/','apps/','extensions/'] %}
+{% if not directory and not page.is_homepage and (group in ex.groups or group=='ez-flash') %}
+<div class="crumb"><a href="/projects/">Projects</a> / {% if group=='ez-flash' %}<a href="/guides/">Guides/Docs</a>{% elif group!='projects' %}<a href="/{{group}}/">{{ex.groups[group]}}</a>{% endif %}</div>
+{% endif %}
+<div id="mobile-context"></div>
+{{ super() }}
+{% if directory %}
+<ul id="project-list">
+{% for x in ex.items_list if group=='projects' or x.category==group %}
+<li class="project" data-category="{{x.category}}" data-stars="{{x.stars|default(-1)}}" data-updated="{{x.updated|default('')}}" data-name="{{x.title|e}}" data-key="{{ex.groups[x.category]}} {{x.name}}">
+<span class="md-icon">{% include '.icons/material/' ~ x.icon ~ '.svg' %}</span><div>
+<a href="/{{x.path}}"><strong>{{x.title|e}}</strong></a>
+{% if x.description %}<p>{{x.description|e}}</p>{% endif %}
+<div class="details"><a href="{{x.source}}">GitHub</a>{% if x.stars is defined %}<span>★ {{x.stars}}</span>{% endif %}{{x.license or ''}} {% if x.release %}<a href="{{x.release|e}}">{{x.version|e}}</a>{% endif %} {{(x.updated or '')[:10]}}</div></div></li>
+{% endfor %}</ul>
+{% endif %}
+{% for x in ex.items_list if route==x.path %}
+<div class="actions"><a href="{{x.source}}">Source code</a>
+{% if x.issues|default(true) %}<a href="{{x.source}}/issues">Report an issue</a>{% endif %}
+<a href="{{x.release|default(x.source ~ '/releases')|e}}">{{x.version|default('Releases')|e}}</a></div>
+<div class="details">{% if x.stars is defined %}★ {{x.stars}}{% endif %} {{x.license or ''}} {{x.language or ''}} {% if x.updated %}Updated {{x.updated[:10]}}{% endif %}</div>
+{% if x.assets %}<h2>Downloads</h2>{% for a in x.assets %}<p><a href="{{a.url|e}}">{{a.name|e}}</a></p>{% endfor %}{% endif %}
+{% if x.images %}<div class="shots">{% for id in x.images %}<a href="https://github.com/user-attachments/assets/{{id}}"><img loading="lazy" src="https://github.com/user-attachments/assets/{{id}}" alt="{{x.title|e}} screenshot {{loop.index}}"></a>{% endfor %}</div>{% endif %}
+{% endfor %}
+{% if page.is_homepage %}
+<h2>Latest Updates</h2>
+{% for date,label,url in ex.events %}<div class="event"><time>{{date[:10]}}</time><a href="{{url|e}}">{{label|e}}</a></div>{% else %}<a href="https://github.com/ChimeraGaming?tab=repositories">See recent work on GitHub</a>{% endfor %}
+<div id="mobile-featured"></div>
+{% endif %}
+{% endblock %}

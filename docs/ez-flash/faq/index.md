@@ -1,7 +1,7 @@
 # FAQ
 
 ## Which SD cards work best?
-Use reputable brands, **FAT32** with **64K allocation**. Avoid exFAT.
+Check the [setup guide](../getting-started/index.md) for your model and card size.
 
 ## Where do my saves go?
 `/SAVER`, same base filename as the ROM.
