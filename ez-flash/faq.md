@@ -18,4 +18,4 @@ Use reputable brands, **FAT32** with **64K allocation**. Avoid exFAT.
 `/SAVER`, same base filename as the ROM.
 
 ## Can I use cheats?
-Yes — put cheat data in `/CHEAT` and toggle via the in-game menu.
+Yes - put cheat data in `/CHEAT` and toggle via the in-game menu.

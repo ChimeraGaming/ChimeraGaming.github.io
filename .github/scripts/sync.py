@@ -17,4 +17,5 @@ query='query { user(login:"ChimeraGaming") { contributionsCollection { contribut
 r=request('https://api.github.com/graphql',{'query':query})
 if r.get('errors'): raise RuntimeError(r['errors'])
 calendar=r['data']['user']['contributionsCollection']['contributionCalendar']
+Path('assets/data').mkdir(parents=True,exist_ok=True)
 Path('assets/data/github.json').write_text(json.dumps({'languages':dict(langs),'calendar':calendar},separators=(',',':')))
