@@ -26,5 +26,5 @@ try:
     result=request('https://api.github.com/graphql',{'query':query})
     data['calendar']=result['data']['user']['contributionsCollection']['contributionCalendar']
 except Exception as e: print('Contribution data:',e)
-Path('assets/data').mkdir(parents=True,exist_ok=True)
-Path('assets/data/github.json').write_text(json.dumps(data,separators=(',',':')))
+Path('docs/assets/data').mkdir(parents=True,exist_ok=True)
+Path('docs/assets/data/github.json').write_text(json.dumps(data,separators=(',',':')))

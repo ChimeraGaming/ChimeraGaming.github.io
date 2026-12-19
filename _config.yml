@@ -1,9 +1,0 @@
-title: ChimeraGaming
-description: Retro gaming guides, apps, tools and extensions.
-url: https://chimeragaming.github.io
-baseurl: ""
-markdown: kramdown
-plugins:
-  - jekyll-seo-tag
-  - jekyll-feed
-exclude: [INSTALL.txt, README.md]

@@ -1,1 +1,0 @@
-Back up repository. Replace all files except .git. In GitHub Pages settings select GitHub Actions as Source. Push main manually. Build and deploy website runs on push and every six hours without committing generated data. Optional METRICS_TOKEN secret enables contribution calendar. No token is exposed to browsers. Check Actions for build results.

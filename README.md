@@ -1,15 +1,3 @@
-# ChimeraGaming.github.io
+# ChimeraGaming website v1.0
 
-This is the source for my personal website and project hub, built with [Jekyll](https://jekyllrb.com/) and the [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) theme.
-
-🌐 **Live site:** [https://chimeragaming.github.io](https://chimeragaming.github.io)
-
----
-
-## About
-The site contains:
-- The **EZ-Flash Guide**  
-- Info about my projects (extensions, translators, mods)  
-- A little about me and my work
-
-More updates will be added as I continue to expand my projects and skills.
+Material for MkDocs. Set Pages source to GitHub Actions. Push main to deploy. Optional METRICS_TOKEN for contribution data. Local preview: pip install -r requirements.txt, then mkdocs serve. No automated commits.

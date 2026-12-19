@@ -1,0 +1,67 @@
+site_name: ChimeraGaming
+site_url: https://chimeragaming.github.io/
+repo_url: https://github.com/ChimeraGaming
+repo_name: ChimeraGaming
+theme:
+  name: material
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - navigation.footer
+  - content.code.copy
+  - content.tooltips
+  - search.suggest
+  - search.highlight
+  palette:
+  - scheme: slate
+    primary: custom
+    accent: green
+    toggle:
+      icon: material/weather-sunny
+      name: Light mode
+  - scheme: default
+    primary: custom
+    accent: green
+    toggle:
+      icon: material/weather-night
+      name: Dark mode
+plugins:
+- search
+markdown_extensions:
+- admonition
+- pymdownx.details
+- pymdownx.superfences
+- pymdownx.tabbed:
+    alternate_style: true
+- attr_list
+- md_in_html
+extra_css:
+- assets/retro/material.css
+extra_javascript:
+- assets/retro/site.js
+- assets/retro/activity.js
+- assets/retro/search.js
+- assets/retro/settings.js
+nav:
+- Home: index.md
+- Guides/Docs:
+  - Overview: guides/index.md
+  - EZ-Flash Guide:
+    - Overview: ez-flash/index.md
+    - Getting Started: ez-flash/getting-started/index.md
+    - Firmware: ez-flash/firmware/index.md
+    - Models:
+      - Overview: ez-flash/models/index.md
+      - Omega DE: ez-flash/models/omega-de/index.md
+      - Omega: ez-flash/models/omega/index.md
+      - Junior: ez-flash/models/junior/index.md
+    - Saves & Cheats: ez-flash/saves-cheats/index.md
+    - Tutorials: ez-flash/tutorials/index.md
+    - Troubleshooting: ez-flash/troubleshooting/index.md
+    - FAQ: ez-flash/faq/index.md
+  - AYN OTA Changelogs: guides/ayn-ota/index.md
+- Apps/Tools: apps/index.md
+- Extensions/Scripts: extensions/index.md
+- About: about/index.md
+use_directory_urls: true
