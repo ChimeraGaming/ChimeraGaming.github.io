@@ -1,6 +1,6 @@
 ---
 title: Junior
-layout: single
+layout: guide
 permalink: /ez-flash/models/junior/
 toc: true
 toc_sticky: true

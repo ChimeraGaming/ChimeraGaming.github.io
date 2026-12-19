@@ -1,6 +1,6 @@
 ---
 title: Omega
-layout: single
+layout: guide
 permalink: /ez-flash/models/omega/
 toc: true
 toc_sticky: true

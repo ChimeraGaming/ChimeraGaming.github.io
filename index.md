@@ -1,57 +1,9 @@
 ---
-layout: single
-classes: narrow
-
-feature_row:
-  - image_path: https://i.imgur.com/YDcQecC.png
-    alt: "EZ-Flash Logo"
-    title: "EZ-Flash Guide"
-    excerpt: |
-      Models, Troubleshooting, Cheats, and more!
-    url: "/ez-flash/"
-    btn_label: "Guide"
-    btn_class: "btn--primary"
-
-  - image_path: https://raw.githubusercontent.com/alrra/browser-logos/main/src/chrome/chrome_128x128.png
-    alt: "Chromium Extensions"
-    title: "Chromium Extensions"
-    excerpt: |
-      Little side projects of mine.
-    url: "https://github.com/ChimeraGaming/Chromium-Based-Web-Extensions"
-    btn_label: "Repo"
-
-  - image_path: https://chimeragaming.github.io/LOZ_Link_Translator/triforce.png
-    alt: "Link Translator"
-    title: "Link Translator"
-    excerpt: |
-      English ↔ Grunt<br>
-      (Inside Joke)
-    url: "/LOZ_Link_Translator/"
-    btn_label: "Translate"
-    btn_class: "btn--primary"
-
-feature_row2:
-  - image_path: https://cdn-icons-png.flaticon.com/256/25/25231.png
-    alt: "GitHub Mark"
-    title: "About Me"
-    excerpt: |
-      Learn more<br>
-      about me and this site.
-    url: "/about/"
-    btn_label: "Read"
-
-  - image_path: https://scontent.fmri1-1.fna.fbcdn.net/v/t39.30808-6/544746622_746007288317008_903971971000863529_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=WBwzEa22OvsQ7kNvwFad3eM&_nc_oc=AdlSo_Kkeh2C-iYaBfjIkqplzGq0-zMrDTTIwaLZq1ISHrtoXFm4zSTvb8U7svp58KU&_nc_zt=23&_nc_ht=scontent.fmri1-1.fna&_nc_gid=ImT4IMD9Y9eka06Mc5rFQA&oh=00_AfbIq3E6kA9AAAW-YJSrpFACAQYbD-IhvUrzrhBZ2Ks6aA&oe=68C140D2
-    alt: "Modded In The Valley"
-    title: "Modded In The Valley"
-    excerpt: |
-      My console modding shop.
-    url: "https://www.facebook.com/ModdedInTheValley/"
-    btn_label: "Visit"
+layout: retro
+title: ChimeraGaming
+permalink: /
 ---
-
-{% include feature_row id="feature_row" %}
-{% include feature_row id="feature_row2" %}
-
-<p style="text-align:center; margin-top:1.25rem;">
-  <a class="btn btn--primary" href="/projects/"><i class="fas fa-code"></i> View All Projects</a>
-</p>
+<section class="hero"><h1>ChimeraGaming</h1><p>Just making things that I want to make.</p><div class="stats"><a href="https://github.com/ChimeraGaming?tab=repositories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg> <strong id="stars">—</strong> Stars</a><a href="https://github.com/ChimeraGaming?tab=repositories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 3v17 M10 7h6"/></svg> <strong id="repos">—</strong> Repositories</a><a href="https://github.com/ChimeraGaming?tab=followers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4"/></svg> <strong id="followers">—</strong> Followers</a></div><div class="categories"><a href="/guides/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16 M3 4h5l4 2 4-2h5v15h-5l-4 2-4-2H3z"/></svg>Guides/Docs</a><a href="/apps/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5l-1 5-4-2H7l-4 2-1-5a5 5 0 0 1 5-5z M7 9v5 M4.5 11.5h5 M16 10h1 M19 13h1"/></svg>Apps/Tools</a><a href="/extensions/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg>Extensions/Scripts</a></div></section><h2>Projects</h2><input id="query" placeholder="Find a project" aria-label="Find a project"><div id="project-list"></div>
+<h2>Development activity</h2><div id="activity">Contribution data will appear when the GitHub data workflow runs.</div>
+<h2>Languages</h2><label><input type="checkbox" id="smali"> Show Smali</label><div id="languages" aria-live="polite">Language data will appear after synchronization.</div>
+<script src="/assets/retro/activity.js" defer></script>

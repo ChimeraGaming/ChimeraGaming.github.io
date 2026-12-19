@@ -1,6 +1,6 @@
 ---
 title: EZ-Flash Guide
-layout: single
+layout: guide
 toc: true
 toc_sticky: true
 classes: guide

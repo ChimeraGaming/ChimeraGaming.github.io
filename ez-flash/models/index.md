@@ -1,6 +1,6 @@
 ---
 title: EZ-Flash Models
-layout: single
+layout: guide
 classes: guide
 toc: false
 permalink: /ez-flash/models/

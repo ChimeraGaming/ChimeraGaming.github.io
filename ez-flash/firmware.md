@@ -1,6 +1,6 @@
 ---
 title: Firmware
-layout: single
+layout: guide
 permalink: /ez-flash/firmware/
 toc: true
 toc_sticky: true

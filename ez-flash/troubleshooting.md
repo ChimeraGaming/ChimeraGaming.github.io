@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-layout: single
+layout: guide
 permalink: /ez-flash/troubleshooting/
 toc: true
 toc_sticky: true

@@ -1,6 +1,6 @@
 ---
 title: FAQ
-layout: single
+layout: guide
 permalink: /ez-flash/faq/
 toc: true
 toc_sticky: true

@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-layout: single
+layout: guide
 permalink: /ez-flash/getting-started/
 toc: true
 toc_sticky: true

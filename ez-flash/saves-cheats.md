@@ -1,6 +1,6 @@
 ---
 title: Saves & Cheats
-layout: single
+layout: guide
 permalink: /ez-flash/saves-cheats/
 toc: true
 toc_sticky: true

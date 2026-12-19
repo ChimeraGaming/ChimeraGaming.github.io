@@ -1,51 +1,9 @@
 title: ChimeraGaming
-description: Retro modding, guides, and tools — EZ-Flash, Vita, 3DS, and more.
+description: Retro gaming guides, apps, tools and extensions.
 url: https://chimeragaming.github.io
-baseurl: ""                     # keep empty for user/organization sites
-
-remote_theme: "mmistakes/minimal-mistakes@4.24.0"
-
+baseurl: ""
+markdown: kramdown
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-include-cache
-  - jekyll-remote-theme        # <-- REQUIRED when using remote_theme
-
-minimal_mistakes_skin: "dark"
-
-custom_css:
-  - /assets/css/guide.css
-  - /assets/css/projects.css
-
-# Search (Lunr)
-search: true
-search_full_content: true
-search_provider: lunr
-
-author:
-  name: ChimeraGaming
-  links:
-    - label: GitHub
-      icon: fab fa-github
-      url: https://github.com/ChimeraGaming
-    - label: Modded In The Valley
-      icon: fas fa-tools
-      url: https://www.facebook.com/ModdedInTheValley/
-
-# --- Site-wide helpers ---
-breadcrumbs: true
-
-# --- Defaults for the /ez-flash/ directory (pages, not a collection) ---
-defaults:
-  - scope:
-      path: "ez-flash"          # applies to all files under /ez-flash
-    values:
-      layout: single
-      toc: true
-      toc_sticky: true
-      author_profile: false
-      classes: guide
-      sidebar:
-        nav: "ezflash"
-      # Force pretty URLs like /ez-flash/getting-started/
-      permalink: /:path/
+  - jekyll-feed
+exclude: [INSTALL.txt, README.md]

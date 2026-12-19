@@ -1,6 +1,6 @@
 ---
 title: Tutorials
-layout: single
+layout: guide
 permalink: /ez-flash/tutorials/
 toc: true
 toc_sticky: true
