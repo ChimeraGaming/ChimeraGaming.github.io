@@ -6,7 +6,6 @@ theme:
   name: material
   features:
   - navigation.tabs
-  - navigation.sections
   - navigation.top
   - navigation.footer
   - content.code.copy
@@ -14,18 +13,26 @@ theme:
   - search.suggest
   - search.highlight
   palette:
-  - scheme: slate
-    primary: custom
-    accent: green
+  - media: (prefers-color-scheme)
+    toggle:
+      icon: material/theme-light-dark
+      name: Switch to light mode
+  - media: '(prefers-color-scheme: light)'
+    scheme: default
+    primary: indigo
+    accent: indigo
     toggle:
       icon: material/weather-sunny
-      name: Light mode
-  - scheme: default
-    primary: custom
-    accent: green
+      name: Switch to dark mode
+  - media: '(prefers-color-scheme: dark)'
+    scheme: slate
+    primary: indigo
+    accent: indigo
     toggle:
       icon: material/weather-night
-      name: Dark mode
+      name: Switch to system preference
+  icon:
+    repo: fontawesome/brands/github
 plugins:
 - search
 markdown_extensions:
@@ -37,12 +44,11 @@ markdown_extensions:
 - attr_list
 - md_in_html
 extra_css:
-- assets/retro/material.css
+- assets/stylesheets/extra.css
 extra_javascript:
-- assets/retro/site.js
-- assets/retro/activity.js
-- assets/retro/search.js
-- assets/retro/settings.js
+- assets/javascripts/site.js
+- assets/javascripts/activity.js
+- assets/javascripts/search.js
 nav:
 - Home: index.md
 - Guides/Docs:

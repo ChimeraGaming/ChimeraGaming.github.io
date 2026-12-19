@@ -1,4 +1,4 @@
-<h1>About Me</h1>
+# About Me
 Hi, I’m ChimeraGaming. I graduated from **Full Sail University** with a **B.S. in Information Technology**. This site is where I share guides, tools and personal projects as I continue expanding my skills.
 
 ## Console modding
