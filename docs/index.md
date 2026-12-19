@@ -6,7 +6,14 @@
 
 I'm ChimeraGaming. I build tools for the games I play and write down the fixes I wish I'd found sooner.
 
-Setting up a cartridge? Start with the [guides](guides/index.md). For live game maps and handheld utilities, browse [Apps/Tools](apps/index.md). You can also find my [browser extensions and Lua scripts](extensions/index.md).
+Setting up a cartridge? Start with the [guides](guides/index.md).
+{ .topic }
+
+Looking for game maps or handheld utilities? Browse [Apps/Tools](apps/index.md).
+{ .topic }
+
+Need a browser extension or Lua script? Explore [Extensions/Scripts](extensions/index.md).
+{ .topic }
 
 Want to suggest something or report an issue? Open an issue in the project's repository.
 

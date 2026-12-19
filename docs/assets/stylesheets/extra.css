@@ -129,3 +129,25 @@
 #activity img {display:block;width:100%}
 #context .feature a.stars {color:inherit}
 .md-typeset .home-intro p:nth-child(2){margin-top:0}
+
+/* Use the public account total shared with the homepage. */
+.md-header .md-header__source {display:block;width:auto;flex:none;margin-inline:1rem .7rem}
+.profile-total,.profile-stars {display:flex;align-items:center}
+.profile-total {gap:.42rem;font-size:.68rem;line-height:1.25;color:white}
+.profile-total strong {font-weight:600}
+.profile-mark svg {width:1.25rem;height:1.25rem}
+.profile-stars {gap:.16rem;font-size:.61rem;font-variant-numeric:tabular-nums}
+.profile-stars .md-icon svg {width:.72rem;height:.72rem}
+.profile-total:hover .profile-stars {text-decoration:underline}
+@media(max-width:59.984375em){
+ .md-header .md-header__source {margin-inline:.1rem .55rem}
+ .profile-total strong,.profile-mark,.star-caption {display:none}
+ .profile-stars {font-size:.7rem}
+ .profile-stars .md-icon svg {width:.85rem;height:.85rem}
+ .md-header__title {margin-inline:.1rem}
+}
+@media(max-width:24em){
+ .md-header__title {font-size:.77rem}
+ .md-header__button {margin-inline:0}
+}
+.home-intro .topic {margin:.48rem 0}
